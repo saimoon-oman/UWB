@@ -1,0 +1,55 @@
+# Base configuration for UWB experiments
+# Default: CIFAR-10, 20 peers, ring topology, flood unlearning, no attack
+
+# Dataset
+dataset: cifar10
+n_classes: 10
+in_channels: 3
+
+# Model
+model: simple_cnn  # 'simple_cnn' for fast validation, 'preact_resnet18' for final
+
+# DFL
+n_peers: 20
+topology: ring
+n_train_rounds: 100
+lr: 0.01
+batch_size: 64
+local_epochs: 1
+alpha_dirichlet: 0.5
+seed: 42
+
+# Unlearning
+unlearning: flood  # 'flood' or 'random_walk'
+forget_client: 0
+forget_fraction: 0.1
+sigma: 0.01
+add_noise: true
+
+# Random walk params (if unlearning=random_walk)
+p: 0.1
+trust_radius: 1.0
+n_unlearn_steps: 100
+unlearn_lr: 0.01
+
+# Attack
+attack: none  # 'none', 'uwb', 'naive', 'badfu_dfl'
+trigger_type: badnet  # 'badnet', 'blended', 'semantic'
+target_label: 0
+
+# Attack params (if attack != none)
+attack_params:
+  variant: magnitude  # 'magnitude', 'rotation', 'stealth'
+  alpha: 0.1
+  byzantine_peers: [5]  # peer ID 5 is Byzantine
+  n_bleed: 10  # for stealth variant
+
+# Defense
+defense: none  # 'none', 'sanitizer', 'krum', 'trimmed_mean', 'trust_region'
+defense_params:
+  threshold: 0.1
+  k_corroboration: 3
+  trust_radius: 1.0
+
+# BackdoorBench
+backdoorbench_path: null  # set to '../BackdoorBench' if available
